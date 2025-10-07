@@ -384,8 +384,8 @@ class OpenVLAInference:
             #     obs["agent"]["controller"]["gripper"]["target_qpos"][:1]
             # ], axis=0)
             # FIXME: This should be just obs['agent']['eef_pos'].
-            proprio = np.concatenate([obs['agent']['eef_pos'][:-1], [obs['agent']['qpos'][-1]]])
-            # proprio = obs['agent']['qpos'].copy()
+            # proprio = np.concatenate([obs['agent']['eef_pos'][:-1], [obs['agent']['qpos'][-1]]])
+            proprio = obs['agent']['eef_pos'].copy()
 
             proprio_norm_stats = self.norm_stats[self.unnorm_key]["proprio"]
             
@@ -473,7 +473,6 @@ class OpenVLAInference:
             action["gripper"] = 2.0 * (raw_action["open_gripper"] > 0.5) - 1.0
         
         elif self.policy_setup == "jaco":
-            # action["gripper"] = 2.0 * raw_action["open_gripper"] + 1
             action["gripper"] = raw_action["open_gripper"]
 
         action["terminate_episode"] = np.array([0.0])

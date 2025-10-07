@@ -10,7 +10,8 @@ tasks=(
   #put_in_drawer_variant_agg.sh
   #put_in_drawer_visual_matching.sh
   #push_obj.sh
-  run_openvla_jaco.sh
+  #run_openvla_jaco.sh
+  google_with_instructions_examples.sh
 )
 ckpts=(
   # fhliang/base_jaco_20_3k

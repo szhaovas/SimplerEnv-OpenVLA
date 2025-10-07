@@ -57,22 +57,6 @@ class MoveNearInSceneEnv(CustomSceneEnv):
 
         super().__init__(**kwargs)
 
-        # Add dummy background visual objects
-        builder = self._scene.create_actor_builder()
-        builder.add_box_visual(half_size=[5, 5, 0.87], color=[0.05, 0.05, 0.05])
-        dummy_table = builder.build_static()
-        dummy_table.set_pose(sapien.Pose([0, 0, 0.019], [0, 0, 0, 1]))
-
-        builder = self._scene.create_actor_builder()
-        builder.add_box_visual(half_size=[2, 0.01, 2], color=[0.48, 0.48, 0.48])
-        dummy_left = builder.build_static()
-        dummy_left.set_pose(sapien.Pose([0, -0.28, 0], [0, 0, 0, 1]))
-
-        builder = self._scene.create_actor_builder()
-        builder.add_box_visual(half_size=[2, 0.01, 2], color=[0.48, 0.48, 0.48])
-        dummy_right = builder.build_static()
-        dummy_right.set_pose(sapien.Pose([0, 0.76, 0], [0, 0, 0, 1]))
-
     def _setup_prepackaged_env_init_config(self):
         ret = {}
         ret["robot"] = "google_robot_static"
